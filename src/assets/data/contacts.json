@@ -1,0 +1,16 @@
+    [
+  {
+    "id": 1,
+    "name": "Daniel",
+    "lastName": "Developer",
+    "email": "daniel@test.com",
+    "phones": ["+57 300 123 4567"]
+  },
+  {
+    "id": 2,
+    "name": "Prueba",
+    "lastName": "MidSenior",
+    "email": "prueba@angular.com",
+    "phones": ["1234567", "9876543"]
+  }
+]

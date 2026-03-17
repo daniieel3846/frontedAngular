@@ -1,0 +1,101 @@
+<div class="container">
+  <div class="grid">
+    
+    <div class="card">
+      <h2 class="card-title">{{ isEditing ? 'Editar Contacto' : 'Nuevo Contacto' }}</h2>
+      
+      <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+        
+        <div class="form-group">
+          <label>Nombre *</label>
+          <input type="text" formControlName="name" placeholder="Nombre">
+          <div class="error" *ngIf="contactForm.get('name')?.invalid && contactForm.get('name')?.touched">
+            El nombre es obligatorio (min. 3 caracteres).
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Apellido *</label>
+          <input type="text" formControlName="lastName" placeholder="Apellido">
+          <div class="error" *ngIf="contactForm.get('lastName')?.invalid && contactForm.get('lastName')?.touched">
+            El apellido es obligatorio.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Email *</label>
+          <input type="email" formControlName="email" placeholder="correo@mail.com">
+          <div class="error" *ngIf="contactForm.get('email')?.invalid && contactForm.get('email')?.touched">
+            Ingresa un correo electrónico válido.
+          </div>
+        </div>
+
+        <div class="phones-header">
+          <label>Teléfonos</label>
+          <button type="button" class="btn-add" (click)="addPhone()">+ Agregar</button>
+        </div>
+
+        <div formArrayName="phones">
+          <div *ngFor="let phone of phones.controls; let i = index" class="phone-input-group">
+            <input [formControlName]="i" type="text" placeholder="Ej. 300 123 4567">
+            <button type="button" class="btn-remove" (click)="removePhone(i)">×</button>
+          </div>
+          <p class="no-data-text" *ngIf="phones.length === 0">No hay teléfonos agregados.</p>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn-submit" [disabled]="contactForm.invalid">
+            {{ isEditing ? 'Guardar Cambios' : 'Crear Contacto' }}
+          </button>
+          <button type="button" class="btn-cancel" (click)="resetForm()">Cancelar</button>
+        </div>
+
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="list-header">
+        <h2 class="card-title">Lista de Contactos</h2>
+        <span class="badge">{{ contacts.length }} Total</span>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Contacto</th>
+              <th>Correo Electrónico</th>
+              <th>Teléfonos</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let c of contacts">
+              <td>
+                <div class="contact-info">
+                  <strong>{{ c.name }} {{ c.lastName }}</strong>
+                </div>
+              </td>
+              <td>{{ c.email }}</td>
+              <td>
+                <div class="phone-tags">
+                  <span *ngFor="let p of c.phones" class="tag">{{ p }}</span>
+                </div>
+              </td>
+              <td>
+                <div class="btn-group">
+                  <button class="btn-edit" (click)="editContact(c)">Editar</button>
+                  <button class="btn-delete" (click)="deleteContact(c.id!)">Borrar</button>
+                </div>
+              </td>
+            </tr>
+            <tr *ngIf="contacts.length === 0">
+              <td colspan="4" class="empty-state">No hay contactos registrados.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
